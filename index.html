@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10101d"><meta name="description" content="Anime Legends - RPG de batalha e coleção">
+<link rel="manifest" href="manifest.json">
+<title>Anime Legends: Ascension</title>
+<style>
+:root{--bg:#0c0d17;--panel:#171a2a;--panel2:#20243a;--line:#303650;--txt:#f5f5ff;--muted:#9ba3bd;--purple:#a78bfa;--cyan:#54d8e8;--gold:#ffc86b;--red:#ff657c;--green:#62dfa0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#30245a 0%,var(--bg) 55%);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}.app{max-width:540px;margin:auto;min-height:100vh;padding-bottom:86px}
+.top{padding:17px 17px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:1000;letter-spacing:1px;font-size:17px}.brand span{color:var(--purple)}.profile{font-size:12px;color:var(--muted)}
+.wallet{display:flex;gap:8px;padding:0 15px 14px}.wallet div{flex:1;background:#171a2a;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12px;color:var(--muted)}.wallet b{display:block;color:white;font-size:16px;margin-top:2px}
+main{padding:0 14px}.screen{display:none}.screen.active{display:block}.hero{position:relative;overflow:hidden;border:1px solid #51417c;border-radius:19px;padding:19px;background:linear-gradient(130deg,#39245f,#202d52 65%,#123b4a);min-height:168px}.hero:after{content:"✦";position:absolute;right:23px;top:17px;font-size:95px;color:#ffffff20}.eyebrow{font-size:10px;letter-spacing:2px;color:#d7c9ff;font-weight:800}.hero h1{font-size:25px;line-height:1.08;margin:9px 0 7px;max-width:260px}.hero p{font-size:12px;color:#d4d5ed;max-width:245px;margin:0}.hero .cta{margin-top:14px;background:#fff;color:#332253;padding:10px 14px;border-radius:10px;font-weight:900;font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.sectionhead h2{font-size:15px;margin:0}.sub{color:var(--muted);font-size:11px}
+.card{background:linear-gradient(145deg,#1b1e30,#141725);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#22263b;border-radius:11px;padding:10px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:17px}
+.charrow{display:flex;gap:12px;align-items:center}.portrait{width:67px;height:75px;border-radius:13px;background:linear-gradient(145deg,#48336e,#172f50);display:grid;place-items:center;font-size:39px;border:1px solid #65558b;flex-shrink:0}.charname{font-weight:900}.tag{font-size:10px;color:var(--purple);font-weight:800;letter-spacing:.5px}.bar{height:7px;background:#30344a;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#53d6e7);border-radius:8px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(540px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:9px 9px calc(9px + env(safe-area-inset-bottom));background:#111321f2;border-top:1px solid var(--line);backdrop-filter:blur(14px);z-index:5}.nav button{background:transparent;color:var(--muted);font-size:10px;padding:5px 1px;border-radius:10px}.nav button strong{display:block;font-size:20px;margin-bottom:2px}.nav button.active{background:#292344;color:#d9caff}
+.btn{background:linear-gradient(100deg,#865be7,#6245c5);border-radius:11px;padding:11px 14px;font-size:12px;font-weight:900;width:100%;box-shadow:0 5px 18px #7655d933}.btn.alt{background:#292d43;box-shadow:none;border:1px solid var(--line)}.btn:disabled{opacity:.4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fighter{padding:14px;text-align:center;border-radius:15px;background:linear-gradient(150deg,#242843,#171a29);border:1px solid var(--line)}.fighter .emoji{font-size:54px;margin:8px}.fighter h3{font-size:14px;margin:5px}.fighter small{color:var(--muted)}
+.arena{border-radius:18px;padding:16px;background:radial-gradient(ellipse at 50% 30%,#40305e,#191b30 70%);border:1px solid #51417c;text-align:center}.arena .enemy{font-size:83px;filter:drop-shadow(0 8px 12px #0008)}.arena .vs{font-size:11px;color:var(--gold);letter-spacing:3px;font-weight:900}.arena .you{font-size:48px}.hptext{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:10px 0 5px}
+.result{padding:11px;border-radius:11px;background:#24283d;color:#d8d8eb;font-size:12px;min-height:43px;margin-top:10px}
+.gacha{background:radial-gradient(ellipse at 50% 20%,#62469a,#19172b 65%);border:1px solid #6c529d;border-radius:18px;text-align:center;padding:20px}.portal{font-size:80px;filter:drop-shadow(0 0 20px #c7a5ff);animation:pulse 2s infinite}@keyframes pulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 30px #fff)}}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.rates div{background:#ffffff12;border-radius:9px;padding:8px 3px;font-size:10px}.common{color:#c0c4d4}.rare{color:#63d4ff}.epic{color:#bd8bff}.legendary{color:#ffca69}.mythic{color:#ff718b}
+.listitem{display:flex;align-items:center;gap:10px;background:#20243a;padding:10px;border-radius:12px;margin:7px 0;border:1px solid var(--line)}.listitem .mini{font-size:30px}.listitem .info{flex:1;min-width:0}.listitem button{background:#58429a;padding:8px 10px;border-radius:9px;font-size:10px;font-weight:800}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#28243e;border:1px solid #7762a8;border-radius:12px;padding:10px 15px;font-size:12px;z-index:10;display:none;max-width:90%;text-align:center}
+@media(min-width:540px){.app{border-left:1px solid #25283b;border-right:1px solid #25283b}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand">ANIME <span>LEGENDS</span></div><div class="profile">JOGADOR • <b id="rankTop">FERRO E</b></div></header>
+<div class="wallet"><div>🪙 MOEDAS<b id="coins">500</b></div><div>💎 GEMAS<b id="gems">50</b></div><div>⚔️ PODER<b id="power">35</b></div></div>
+<main>
+<section class="screen active" id="home">
+<div class="hero"><div class="eyebrow">TEMPORADA 01 • MULTIVERSO</div><h1>SUA LENDA<br>COMEÇA AGORA.</h1><p>Treine guerreiros, vença batalhas e conquiste o multiverso dos animes.</p><button class="cta" onclick="go('battle')">ENTRAR NA BATALHA →</button></div>
+<div class="sectionhead"><h2>Seu guerreiro principal</h2><span class="sub">EQUIPE ATIVA</span></div>
+<div class="card"><div class="charrow"><div class="portrait" id="homeEmoji">🏴‍☠️</div><div style="flex:1"><div class="tag" id="homeRarity">COMUM • ONE PIECE</div><div class="charname" id="homeName">Usopp</div><div class="sub" id="homeLvl">Nível 1 • Poder 35</div><div class="bar" style="margin-top:9px"><i style="width:10%"></i></div></div></div></div>
+<div class="sectionhead"><h2>Resumo da jornada</h2></div><div class="stats"><div class="stat"><small>VITÓRIAS</small><b id="wins">0</b></div><div class="stat"><small>PERSONAGENS</small><b id="owned">1</b></div><div class="stat"><small>FASE ATUAL</small><b id="stageHome">1</b></div></div>
+<div class="sectionhead"><h2>Atalhos</h2></div><div class="grid2"><button class="btn alt" onclick="go('gacha')">✨ Invocar</button><button class="btn alt" onclick="go('team')">👥 Minha equipe</button></div>
+</section>
+<section class="screen" id="battle">
+<div class="sectionhead"><h2>Campo de batalha</h2><span class="sub" id="stage">FASE 1</span></div>
+<div class="arena"><div class="vs">⚡ VS ⚡</div><div class="enemy" id="enemyEmoji">👹</div><h3 id="enemyName" style="margin:0 0 4px">Bandido iniciante</h3><div class="hptext"><span>HP DO INIMIGO</span><b id="enemyHP">50 / 50</b></div><div class="bar"><i id="enemyBar" style="width:100%;background:linear-gradient(90deg,#ff536e,#ff9b72)"></i></div><div style="height:14px"></div><div class="you" id="battleEmoji">🏴‍☠️</div><b id="battleName">Usopp</b><div class="hptext"><span>SUA VIDA</span><b id="playerHP">100 / 100</b></div><div class="bar"><i id="playerBar" style="width:100%;background:linear-gradient(90deg,#35c98d,#70e4bb)"></i></div></div>
+<div class="grid2" style="margin-top:12px"><button class="btn" onclick="attack(false)">⚔️ ATACAR</button><button class="btn" onclick="attack(true)">💥 ESPECIAL</button><button class="btn alt" onclick="heal()">❤️ CURAR • 30</button><button class="btn alt" onclick="nextEnemy()">PRÓXIMA FASE</button></div><div class="result" id="battleLog">Um inimigo apareceu. Escolha sua ação!</div>
+</section>
+<section class="screen" id="gacha">
+<div class="sectionhead"><h2>Portal multiversal</h2><span class="sub">INVOCAÇÃO</span></div>
+<div class="gacha"><div class="eyebrow">RASGUE O VÉU ENTRE UNIVERSOS</div><div class="portal" id="portal">✧</div><h2 style="margin:0">Invocação de guerreiros</h2><p class="sub">A sorte decide quem responderá ao chamado.</p><div class="rates"><div><b class="common">COMUM</b><br>50%</div><div><b class="rare">RARO</b><br>30%</div><div><b class="epic">ÉPICO</b><br>14%</div><div><b class="legendary">LENDÁRIO</b><br>5%</div><div><b class="mythic">MÍTICO</b><br>1%</div><div><b>GARANTIA</b><br>Em breve</div></div><button class="btn" onclick="summon(1)">INVOCAR 1 • 100 🪙</button><button class="btn alt" style="margin-top:8px" onclick="summon(10)">INVOCAR 10 • 900 🪙</button></div>
+<div class="card" style="margin-top:12px"><b>Resultado da invocação</b><div id="gachaResult" class="sub" style="margin-top:9px">Aguardando sua invocação...</div></div>
+</section>
+<section class="screen" id="team">
+<div class="sectionhead"><h2>Galeria de guerreiros</h2><span class="sub" id="teamCount">1 PERSONAGEM</span></div><p class="sub">Toque em selecionar para trocar seu guerreiro ativo.</p><div id="roster"></div>
+</section>
+<section class="screen" id="upgrade">
+<div class="sectionhead"><h2>Treinamento</h2><span class="sub">EVOLUÇÃO</span></div>
+<div class="card"><div class="charrow"><div class="portrait" id="upEmoji">🏴‍☠️</div><div><div class="tag">GUERREIRO ATIVO</div><div class="charname" id="upName">Usopp</div><div class="sub" id="upLevel">Nível 1</div></div></div>
+<div class="stats" style="margin-top:13px"><div class="stat"><small>ATAQUE</small><b id="upAtk">10</b></div><div class="stat"><small>DEFESA</small><b id="upDef">5</b></div><div class="stat"><small>VELOCIDADE</small><b id="upSpeed">5</b></div></div><div class="stat" style="margin-top:8px"><small>VIDA MÁXIMA</small><b id="upHP">100</b></div><button class="btn" style="margin-top:13px" onclick="levelUp()">⬆️ TREINAR • <span id="levelCost">100</span> 🪙</button></div>
+<div class="card"><b>Próximos sistemas</b><p class="sub">Equipamentos, armaduras, skins, árvores de habilidades e despertar serão adicionados nas próximas atualizações.</p></div>
+</section>
+</main>
+<nav class="nav"><button class="active" data-go="home"><strong>⌂</strong>INÍCIO</button><button data-go="battle"><strong>⚔</strong>BATALHA</button><button data-go="gacha"><strong>✧</strong>GACHA</button><button data-go="team"><strong>♙</strong>EQUIPE</button><button data-go="upgrade"><strong>⬆</strong>TREINO</button></nav>
+<div class="toast" id="toast"></div></div>
+<script>
+const catalog=[
+{name:"Usopp",anime:"One Piece",rarity:"Comum",emoji:"🏴‍☠️",atk:10,def:5,speed:5,hp:100},
+{name:"Sakura",anime:"Naruto",rarity:"Comum",emoji:"🌸",atk:12,def:7,speed:6,hp:110},
+{name:"Krillin",anime:"Dragon Ball",rarity:"Comum",emoji:"🥋",atk:13,def:6,speed:8,hp:105},
+{name:"Nami",anime:"One Piece",rarity:"Raro",emoji:"⚡",atk:25,def:12,speed:22,hp:180},
+{name:"Rock Lee",anime:"Naruto",rarity:"Raro",emoji:"🥊",atk:30,def:18,speed:32,hp:200},
+{name:"Zoro",anime:"One Piece",rarity:"Épico",emoji:"⚔️",atk:55,def:35,speed:30,hp:300},
+{name:"Sanji",anime:"One Piece",rarity:"Épico",emoji:"🔥",atk:52,def:28,speed:48,hp:280},
+{name:"Kakashi",anime:"Naruto",rarity:"Épico",emoji:"🌩️",atk:58,def:32,speed:45,hp:290},
+{name:"Luffy",anime:"One Piece",rarity:"Lendário",emoji:"👒",atk:100,def:65,speed:80,hp:500},
+{name:"Naruto",anime:"Naruto",rarity:"Lendário",emoji:"🦊",atk:105,def:60,speed:85,hp:500},
+{name:"Vegeta",anime:"Dragon Ball",rarity:"Lendário",emoji:"👑",atk:115,def:65,speed:75,hp:480},
+{name:"Goku",anime:"Dragon Ball",rarity:"Mítico",emoji:"🐉",atk:160,def:100,speed:130,hp:800}
+];
+const fresh=()=>({coins:500,gems:50,wins:0,stage:1,account:1,selected:0,roster:[{...catalog[0],level:1,xp:0}]});
+let state;try{state=JSON.parse(localStorage.getItem("animeLegendsSave"))||fresh()}catch(e){state=fresh()}
+let playerHP=active().hp,enemyHP=0,enemyMax=0,ended=false;
+function active(){return state.roster[state.selected]||state.roster[0]}
+function save(){localStorage.setItem("animeLegendsSave",JSON.stringify(state))}
+function power(c){return c.atk*2+c.def+c.speed+c.level*5}
+function cost(){return active().level*100}
+function $(id){return document.getElementById(id)}
+function toast(msg){let t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1900)}
+function go(id){document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.go===id));render();window.scrollTo(0,0)}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.go));
+function render(){
+let c=active();$("coins").textContent=state.coins;$("gems").textContent=state.gems;$("power").textContent=power(c);$("rankTop").textContent=state.stage>=20?"OURO S":state.stage>=12?"PRATA A":state.stage>=7?"BRONZE B":"FERRO E";
+$("homeEmoji").textContent=c.emoji;$("homeName").textContent=c.name;$("homeRarity").textContent=c.rarity.toUpperCase()+" • "+c.anime.toUpperCase();$("homeLvl").textContent="Nível "+c.level+" • Poder "+power(c);
+$("wins").textContent=state.wins;$("owned").textContent=state.roster.length;$("stageHome").textContent=state.stage;
+$("battleEmoji").textContent=c.emoji;$("battleName").textContent=c.name;
+$("upEmoji").textContent=c.emoji;$("upName").textContent=c.name;$("upLevel").textContent="Nível "+c.level;$("upAtk").textContent=c.atk;$("upDef").textContent=c.def;$("upSpeed").textContent=c.speed;$("upHP").textContent=c.hp;$("levelCost").textContent=cost();
+$("teamCount").textContent=state.roster.length+" PERSONAGEM(NS)";
+$("roster").innerHTML=state.roster.map((x,i)=>`<div class="listitem"><div class="mini">${x.emoji}</div><div class="info"><b>${x.name}</b><div class="sub ${x.rarity.toLowerCase()}">${x.rarity} • ${x.anime} • Nv. ${x.level}</div><div class="sub">Poder ${power(x)}</div></div><button onclick="selectChar(${i})">${i===state.selected?"ATIVO":"SELECIONAR"}</button></div>`).join("");
+}
+function spawn(){enemyMax=40+state.stage*25;enemyHP=enemyMax;ended=false;let names=["Bandido iniciante","Ninja renegado","Pirata rival","Guerreiro sombrio","Monstro dimensional"];let emojis=["👹","🥷","☠️","👿","🐲"];let idx=Math.min(4,Math.floor((state.stage-1)/3));$("enemyName").textContent=names[idx];$("enemyEmoji").textContent=emojis[idx];$("stage").textContent="FASE "+state.stage;updateBars();$("battleLog").textContent="Um inimigo apareceu. Escolha sua ação!";}
+function updateBars(){let c=active();$("enemyHP").textContent=Math.max(0,enemyHP)+" / "+enemyMax;$("enemyBar").style.width=Math.max(0,enemyHP/enemyMax*100)+"%";$("playerHP").textContent=playerHP+" / "+c.hp;$("playerBar").style.width=Math.max(0,playerHP/c.hp*100)+"%";}
+function attack(special){if(ended)return;let c=active(),d=Math.max(1,Math.floor(c.atk+c.level*3+(special?c.atk*1.5:0)-state.stage*2));enemyHP=Math.max(0,enemyHP-d);if(enemyHP<=0){ended=true;state.wins++;state.coins+=80+state.stage*12;state.account=Math.floor(state.wins/3)+1;c.xp+=40;$("battleLog").textContent="🏆 Vitória! +"+(80+state.stage*12)+" moedas • +40 XP";save();updateBars();render();return}let hit=Math.max(1,Math.floor(state.stage*7-c.def*.3));playerHP=Math.max(0,playerHP-hit);$("battleLog").textContent=(special?"💥 Habilidade especial! ":"⚔️ Ataque! ")+"Você causou "+d+" de dano. Recebeu "+hit+" de dano.";if(playerHP<=0){ended=true;$("battleLog").textContent="Você foi derrotado. Cure-se e tente novamente."}updateBars()}
+function heal(){if(state.coins<30){toast("Você precisa de 30 moedas.");return}state.coins-=30;playerHP=active().hp;save();render();updateBars();$("battleLog").textContent="❤️ Vida restaurada!";}
+function nextEnemy(){if(!ended){toast("Derrote o inimigo primeiro!");return}state.stage++;playerHP=active().hp;spawn();save();render()}
+function selectChar(i){state.selected=i;playerHP=active().hp;save();render();updateBars();toast(active().name+" selecionado!")}
+function summon(n){let price=n===1?100:900;if(state.coins<price){toast("Moedas insuficientes!");return}state.coins-=price;let out=[];for(let i=0;i<n;i++){let r=Math.random()*100,rarity=r<1?"Mítico":r<6?"Lendário":r<20?"Épico":r<50?"Raro":"Comum";let pool=catalog.filter(x=>x.rarity===rarity),p=pool[Math.floor(Math.random()*pool.length)];if(state.roster.some(x=>x.name===p.name)){state.coins+=60;out.push(`<div>🔁 ${p.emoji} ${p.name} <span class="sub">duplicado +60 🪙</span></div>`)}else{state.roster.push({...p,level:1,xp:0});out.push(`<div class="${rarity.toLowerCase()}">✦ ${p.emoji} ${p.name} — ${rarity}</div>`)}}$("gachaResult").innerHTML=out.join("");$("portal").textContent="✹";setTimeout(()=>$("portal").textContent="✧",600);save();render()}
+function levelUp(){let c=active(),p=cost();if(state.coins<p){toast("Moedas insuficientes!");return}state.coins-=p;c.level++;c.atk+=5;c.def+=3;c.speed+=2;c.hp+=20;playerHP=c.hp;save();render();updateBars();toast(c.name+" evoluiu para o nível "+c.level+"!")}
+spawn();render();updateBars();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>

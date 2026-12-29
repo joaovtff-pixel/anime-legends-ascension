@@ -1,0 +1,9 @@
+{
+  "name": "Anime Legends: Ascension",
+  "short_name": "Anime Legends",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c0d17",
+  "theme_color": "#10101d",
+  "description": "RPG mobile de batalha, coleção e gacha."
+}

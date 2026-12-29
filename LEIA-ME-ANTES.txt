@@ -1,0 +1,32 @@
+# Anime Legends: Ascension — projeto para gerar APK
+
+Este pacote contém o jogo e a configuração para compilar um APK Android automaticamente pelo GitHub Actions.
+
+**Importante:** este ZIP ainda não contém um APK pronto. O APK será criado pelo GitHub Actions depois que o projeto for enviado para um repositório GitHub. O arquivo gerado é um APK de depuração (`app-debug.apk`), adequado para teste e instalação manual no Android.
+
+## Como gerar o APK pelo celular
+
+1. Entre em https://github.com/ e crie uma conta ou faça login.
+2. Crie um repositório novo (pode ser privado) com o nome `anime-legends-ascension`.
+3. Extraia este ZIP no ZArchiver.
+4. No repositório do GitHub, use **Add file > Upload files** e envie o conteúdo da pasta extraída. Envie também a pasta oculta `.github` e o arquivo `.github/workflows/android-apk.yml`.
+   - Se o app/site não mostrar arquivos ocultos, ative a opção de mostrar arquivos ocultos no gerenciador e confira se a pasta `.github` foi incluída.
+5. Confirme em **Commit changes**.
+6. Abra a aba **Actions** do repositório. Se solicitado, permita executar workflows.
+7. Abra o workflow **Gerar APK Android**. Aguarde ficar verde/concluído.
+8. Na execução concluída, desça até **Artifacts** e toque em `Anime-Legends-Ascension-APK` para baixar.
+9. Extraia o ZIP do artifact. Dentro estará `app-debug.apk`.
+10. Toque no APK para instalar. Se o Android bloquear, permita instalação para o navegador/gerenciador de arquivos que você usou e tente novamente.
+
+## O que está no projeto
+
+- Jogo web offline empacotado como aplicativo Android usando Capacitor.
+- Batalhas por fases, invocação/gacha, coleção, seleção de personagem, moedas, atributos e evolução.
+- Salvamento local do progresso no dispositivo.
+
+## Observações
+
+- O primeiro build pode levar alguns minutos.
+- O APK gerado é de teste/debug, não é uma versão publicada na Play Store.
+- Não compartilhe o APK de fontes desconhecidas. Instale somente o arquivo produzido pelo workflow deste repositório.
+- O progresso é local ao dispositivo; não há conta online, multiplayer ou sincronização em nuvem.
